@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #06070a;
+    font-family: 'Rajdhani', sans-serif;
+  }
+}
+
+.coyote-chamfer {
+  clip-path: polygon(
+    12px 0%,
+    100% 0%,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0% 100%,
+    0% 12px
+  );
+}
+
+.coyote-chamfer-sm {
+  clip-path: polygon(
+    7px 0%,
+    100% 0%,
+    100% calc(100% - 7px),
+    calc(100% - 7px) 100%,
+    0% 100%,
+    0% 7px
+  );
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.22) 3px,
+    rgba(0, 0, 0, 0.22) 4px
+  );
+}
+
+@keyframes empGlitch {
+  0% { transform: translate(0, 0); filter: hue-rotate(0deg) contrast(1.1); }
+  20% { transform: translate(-4px, 2px); filter: hue-rotate(70deg) contrast(1.8); }
+  40% { transform: translate(4px, -2px); filter: hue-rotate(-50deg) saturate(2); }
+  60% { transform: translate(-3px, 1px); filter: invert(0.08) contrast(1.6); }
+  80% { transform: translate(3px, 0); filter: hue-rotate(30deg); }
+  100% { transform: translate(0, 0); filter: none; }
+}
+
+.emp-glitch {
+  animation: empGlitch 0.18s steps(2) infinite;
+}
+
+@keyframes bayFlicker {
+  0% { opacity: 0.15; filter: brightness(1.8) blur(1px); }
+  45% { opacity: 0.7; filter: brightness(1.2); }
+  70% { opacity: 0.35; }
+  100% { opacity: 1; filter: none; }
+}
+
+.bay-swap-anim {
+  animation: bayFlicker 0.26s ease-out;
+}
+
+/* Custom thin cyber scrollbar */
+.cyber-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.cyber-scroll::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+.cyber-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 2px;
+}
